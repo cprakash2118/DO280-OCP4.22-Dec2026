@@ -1,0 +1,76 @@
+
+Point-1# Product & Editions:-
+
+Product - Red Hat OpenShift
+Editions-
+1-# Cloud Service Editions:-
+ - Red Hat OpenShift on AWS                (ROSA; Platform-AWS Cloud ; POC=AWS/RH).
+ - Azure Red Hat OpenShift                 (ARO; Platform-Azure Cloud ; POC=Azure/RH).
+ - Red Hat OpenShift Dedicated             (Platform-GCP/AWS ; POC=RedHat)
+ - Red Hat OpenShift on IBM CLoud          (Platform-IBM Cloud; POC=IBM/RH).
+
+2-# Self-Managed Editions:-
+ - Red Hat OpenShift Kubernetes Engine     (RHOKE;Basic)
+ - Red Hat OpenShift Container Platform    (RHOCP;Standard)
+ - Red Hat OpenShift Platform Plus         (RHOPP; Add-ons)
+ - Red Hat OpenShift Virtualization Engine (RHOVE; Add-ons -> w.r.t Kube-Virt Virtualization)
+ 
+3-# Add-ons:-
+ - Red Hat OpenShift AI (RHOAI) 
+ - Red Hat OpenShift Virtualization (RHOVE)
+ - Red Hat Advanced Cluster Management for Kubernetes (RHACM)
+ - Red Hat Advanced Cluster Security for Kubernetes   (RHACS)
+ - Red Hat OpenShift Data Foundation (Enterprise Storage) (RHODF) 
+ 
+FYI - Red Hat OpenShift - Hybrid Cloud Env
+- OpenShift anywhere [Bare metal; Virtualization ; Cloud-Private/Public).
+- RHOSO (Red Hat OpenStack Service on OpenShift) - RHOSPv18 onwards - Private Cloud.
+- RHOKE/RHOCP (Containerizatio/Virtualization workload alongside)
+- RHOVE (Only manage Virtualization workload)
+- RHOPP -> ACM, ACS, ODF, OVE, Quay.io etc 
+
+
+---------------
+Point-2# Classroom Environment (Consider like design OpenShift Cluster).
+1-) Users Details:-
+2-) Domain Details:-
+3-) VMs/Servers Details:-
+  
+1-) Users Details:-
+   - Login to VMs/Servers.
+     student/student   (sudo access)
+	 root/redhat 
+	 
+   - Login to Red Hat OpenShift Cluster.
+     admin/redhatocp      (cluster-admin access -> same as root w.r.t Linux)
+	 developer/developer  (basic-user access)
+	 
+   - API URL - https://api.ocp4.example.com:6443 
+   - Web URL - https://console-openshift-console.apps.ocp4.example.com 
+   
+   Now, let's login to OCP cluster.
+   $ oc login -u admin -p redhatocp https://api.ocp4.example.com:6443 
+   
+   Login to k8s/ocp:-
+   1-# Token Based authentication 
+   2-# Certificate Based authentication
+   
+   1-# Token Based authentication 
+       Authentication alway done by IdPs (Identity Provider)
+	   IdPs list:-
+	   - htpasswd 
+	   - LDAP
+	   - AD 
+	   - OpenID COnnect (OIDC)
+	   - Git Enterprise etc 
+	   - Ping Identity 
+   
+    Auth Request -> OAuth -> OpenShift-apiserver (proxy) -> Kube-apiserver 
+	Auth Request -> Kube-apiserver  
+   
+    Authentication done at IdP level 
+	Authorization done at OAuth level.
+   
+   
+   
+   
