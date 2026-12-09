@@ -1,0 +1,91 @@
+Quick Recap:-
+POint-1# Product & Editions 
+POint-2# Classroom envrionment.
+ 1) User Details.
+ 2) Domain/network Details 
+ 3) Servers Details.
+
+1) User details:-
+   - Login to Workstation (Jump Node)
+     student/student   (sudo access)
+	 root/redhat       
+	 
+   - Login to OpenShift Cluster.
+     admin/redhatocp          (cluster-admin access - same as root access w.r.t Linux)
+	 developer/developer      (basic-user)
+	 kubeadmin/kubeadmin-password (location - on "utility" node - /home/lab/ocp4/auth/kubeadmin-password) 
+	 
+	 FYI- admin/developer account belongs to LDAP 
+	 
+   - Required items for login to OCP cluster.
+     1- user/password or token
+	 2- API URL -> https://api.ocp4.example.com:6443 
+	               https://api.clusterName.baseDomain:6443
+				   
+        External API URL - api.ocp4.example.com 
+		INternal API URL - api-int.ocp4.example.com 
+		Route/Ingress    - *.apps.ocp4.exampe.com 
+	 
+	$ oc login -u admin -p redhatocp https://api.ocp4.example.com:6443 
+    $ oc login -u kubeadmin -p $kube-pass https://api.ocp4.example.com:6443 
+	
+2-) Domain/network details:-
+     Network Name                    Domain Name                    IP Range (CIDR)
+	 Classroom Network               example.com                    172.25.252.0/24 
+	 Student Network                 lab.example.com                172.25.250.0/24 
+	 Cluster Network                 ocp4.example.com               192.168.50.0/24 
+	 Cluster Network 2               ocp4-n2.example.com            192.168.51.0/24 
+	 
+3-) Server details:-
+    classroom.example.com            [Proxy node]
+
+	workstation.lab.example.com      [Jump Node - RHEL 9/10 in GUI]
+    bastion.lab.example.com          [DNS; connect student Network to Classroom Network]
+    utility.lab.example.com          [HAproxy,Apache,NSF-Server etc; Connect Student/cluster]
+    
+    master01.ocp4.example.com        [Master/worker node]
+    idm.ocp4.example.com             [LDAP node]
+    registry.ocp4.example.com        [Image registry] -> git.ocp4.example.com [developer/d3v3lop3r]
+
+
+----------------------------------------------
+https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+https://kubernetes.io/docs/setup/production-environment/container-runtimes/
+
+# Kubernets Vs OpenShift
+ - Kubernets (k8s) - Version 1.37 (current) - RKE/MKE/GKE/Tanzu etc 
+ 
+ Layer-6   Deploy End user application (Baking/Telco etc)
+ Layer-5   Add-on k8s services - authentication, logging, monitoring etc 
+ Layer-4   Certified Kubernets (k8sV1.35) - 
+            kubelet,kube-apiserver,etcd,controller,scheduler,kube-proxy 
+ Layer-3   Container Runtime [ContainerD/Crio/Docker/MCR]
+ Layer-2   Operating System [RHEL/CentOS/SUSE/ etc]
+ Layer-1   Infra [PM/VM/Cloud Instance] 
+ 
+ - Red Hat OpenShift.
+ Layer-8   Deploy End user application (Baking/Telco etc)
+ Layer-7   Add-on - RHOPP  [ACM,ACS,ODF,RHOAI,RHOVE etc ]
+ Layer-6   Add-on - RHOCP  [RHOSS,DeveloperToolkit,Logging Solution etc]
+ Layer-5   Add-on - RHOKE  [Basic functions ofs k8s]- OVE etc 
+ Layer-4   Certified Kubernets (k8sV1.35) - 
+            kubelet,kube-apiserver,etcd,controller,scheduler,kube-proxy 
+ Layer-3   Container Runtime [CRIO]
+ Layer-2   Operating System [RHEL coreOS - RHCOS]
+ Layer-1   Infra [PM/VM/Cloud Instance] 	
+	 
+	 FYI- crio & kubelet are system services.
+
+Version.	 
+  OCPv420  - k8sV1.33 
+  OCPv421  - k8sV1.34 
+  OCPv422  - k8sV1.35
+  OCPv5.0  - k8sV1.36
+  ------   - k8sV1.37 
+  
+  
+  RHACM - Multi CLuster 
+  
+  RHACM -> OpenShift CLuster (CP for all clusters)
+   kubectl or use k8s API and guideliness 
+ 
