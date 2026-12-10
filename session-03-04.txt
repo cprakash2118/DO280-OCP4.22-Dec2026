@@ -1,0 +1,24 @@
+# ROL - RedHat Online Learning 
+  https://rol.redhat.com [RH Login ID] -> by default - quay.io
+
+Task-1) Login to OCP cluster.
+  $ oc login -u admin -p redhatocp https://api.ocp4.example.com:6443 
+  $ oc whoami 
+  $ oc whoami -t
+  $ oc version 
+  $ oc get clusterversion 
+  $ oc get co 
+  $ oc get mc 
+  $ oc get mcp 
+  $ oc whoami --show-console 
+
+Task-2) Setup the Identity Providers (IdP) - htpasswd/LDAP 
+  Users (Creating own users):-
+ - user1-5/redhat  ; secret-name=secret-sre ; IdP Name=IdP-htpasswd-SRE-Team 
+ 
+ - user6-10/redhat  ; secret-name=secret-devops ; IdP Name=IdP-htpasswd-DevOps-Team 
+ - user11-20/redhat  ; secret-name=secret-booking-app ; IdP Name=IdP-htpasswd-BookingApp-Team 
+ - user21-30/redhat  ; secret-name=secret-payment-app ; IdP Name=IdP-htpasswd-PaymentApp-Team
+ 
+ Case-01:-
+ 
