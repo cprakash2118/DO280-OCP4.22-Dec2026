@@ -1,0 +1,50 @@
+Unit-3# Authentication and Authorization.
+ Authentication:-
+ - OAuth is an Identity Broker 
+ - OAuth sync with IdPs 
+ - Configure htpasswd as IdP.
+
+Task-1) User Creation 
+ User Name= user1-5    ; Group Name=sre-grp  ;  IdP Name=IdP-htpasswd-SRE-Team 
+ User Name= user6-10   ; Group Name=devops  ;  IdP Name=IdP-htpasswd-DevOps-Team
+ User Name= user11-20  ; Group Name=booking  ;  IdP Name=IdP-htpasswd-booking-Team
+ User Name= user21-30  ; Group Name=payment  ;  IdP Name=IdP-htpasswd-payment-Team
+ 
+Task-2) Group Creation
+ Groups:- sre-grp -> user1-5 
+ Groups:- devops-grp -> user6-10 
+ Groups:- booking-app -> user11-20 
+ Groups:- payment-app -> user21-30
+ 
+Task-3) RBAC (Rule,Role,Binding)
+ sre-grp -> cluster-admin role 
+ devops-grp -> self-provisioner 
+ booking-app -> w.r.t namespace [ns-booking-app]
+                user11-3   - admin 
+				user14-18  - edit 
+				user19-20  - view 
+
+Rule - Action to be perform 
+Role - Set of actions 
+Binding - assign role to user/group -> role binding 
+
+RoleBinding:-
+ - namespace level  (rolebindings)
+ - cluster level (clusterRoleBindings)
+
+
+Can create role? 
+Default roles:-
+1) cluster-admin - root account w.r.t Linux 
+2) cluster-reader 
+3) cluster-status 
+4) self-provisioner - Allow user/group to create namespace.
+
+
+5) admin (w.r.t namespace)
+6) edit (w.r.t namespace)
+7) view (w.r.t namespace)
+8) basic-user (w.r. namespace)
+
+
+Imperative Versus Declarative workstation:-
