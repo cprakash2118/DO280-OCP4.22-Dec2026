@@ -1,0 +1,199 @@
+    1  oc login -u amdin -p redhatocp https://api.lab.example.com:6443 
+    2  ssh utility 
+    3  ll
+    4  export KUBECONFIG=/home/student/kubeconfig
+    5  env | grep KUBE
+    6  oc get nodes
+    7  oc get pods -n openshift-authentication
+    8  oc get pods -n openshift-authentication-operator 
+    9  oc get pods -n openshift-apiserver
+   10  oc get pods -n openshift-apiserver-operator 
+   11  oc get pods -n openshift-kube-apiserver
+   12  oc get pods -n openshift-kube-apiserver-operator 
+   13  oc get pods -n openshift-etcd
+   14  oc get pods -n openshift-etcd-operator 
+   15  unset KUBECONFIG 
+   16  oc login -u amdin -p redhatocp https://api.lab.example.com:6443 
+   17  export KUBECONFIG=/home/student/kubeconfig
+   18  oc get mc
+   19  oc get mcp
+   20  oc get co
+   21  oc get mcp
+   22  oc get mc | grep rendered-master-d7e3e53e5db01dc2c57a00b4a70c7d7a
+   23  uptime 
+   24  oc login -u admin -p redhatocp https://api.lab.example.com:6443 
+   25  mkdir work 
+   26  cd work/
+   27  pwd
+   28  ll
+   29  oc get users
+   30  oc get groups
+   31  pwd
+   32  ll
+   33  touch htpasswd-upload-{sre,dev,booking,payment}
+   34  file * 
+   35  file_name=htpasswd-upload-sre
+   36  for x in {1..5}; do if [ -f $file_name ]; then htpasswd -b -B $file_name user$x redhat ; else htpasswd -c -b -B $file_name user$x redhat ; fi; done
+   37  ll
+   38  file * 
+   39  cat htpasswd-upload-sre 
+   40  file * 
+   41  file_name=htpasswd-upload-dev
+   42  for x in {6..10}; do if [ -f $file_name ]; then htpasswd -b -B $file_name user$x redhat ; else htpasswd -c -b -B $file_name user$x redhat ; fi; done
+   43  ll
+   44  cat htpasswd-upload-dev 
+   45  file * 
+   46  file_name=htpasswd-upload-booking
+   47  for x in {11..20}; do if [ -f $file_name ]; then htpasswd -b -B $file_name user$x redhat ; else htpasswd -c -b -B $file_name user$x redhat ; fi; done
+   48  file * 
+   49  file_name=htpasswd-upload-payment
+   50  for x in {21..30}; do if [ -f $file_name ]; then htpasswd -b -B $file_name user$x redhat ; else htpasswd -c -b -B $file_name user$x redhat ; fi; done
+   51  ll
+   52  file * 
+   53  cat htpasswd-upload-sre 
+   54  cat htpasswd-upload-dev 
+   55  cat htpasswd-upload-booking 
+   56  cat htpasswd-upload-payment 
+   57  oc whoami --show-console 
+   58  oc get pods -n openshift-authentication
+   59  watch oc get pods -n openshift-authentication
+   60  oc get groups
+   61  oc adm groups new sre-grp --dry-run=client -o yaml > sre-grp.yaml 
+   62  vim sre-grp.yaml 
+   63  ll
+   64  mkdir manifests 
+   65  mv sre-grp.yaml manifests/
+   66  cd manifests/
+   67  pwd
+   68  ll
+   69  cp -rpv sre-grp.yaml devops-grp.yaml 
+   70  cp -rpv sre-grp.yaml booking-grp.yaml 
+   71  cp -rpv sre-grp.yaml payment-grp.yaml 
+   72  ll
+   73  vim devops-grp.yaml 
+   74  vim booking-grp.yaml 
+   75  vim payment-grp.yaml 
+   76  ll
+   77  oc get groups
+   78  oc apply -f .
+   79  oc get groups
+   80  oc adm groups add-users sre-grp user1 user2 --dry-run=client -o yaml sre-user-1-5.yaml
+   81  oc adm groups add-users sre-grp user1 user2 --dry-run=client -o yaml > sre-user-1-5.yaml 
+   82  vim sre-user-1-5.yaml 
+   83  oc adm groups remove-users sre-grp user1 user2 
+   84  oc adm groups add-users sre-grp user1 user2 --dry-run=client -o yaml > sre-user-1-5.yaml 
+   85  vim sre-user-1-5.yaml 
+   86  oc adm groups add-users sre-grp user1 user2 --dry-run=client -o yaml > sre-user-1-5.yaml 
+   87  vim sre-user-1-5.yaml 
+   88  oc get groups.user.openshift.io 
+   89  vim sre-user-1-5.yaml 
+   90  oc get groups.user.openshift.io 
+   91  oc apply -f sre-user-1-5.yaml 
+   92  oc get groups.user.openshift.io 
+   93  oc get groups | grep -grp 
+   94  oc get groups | grep "-grp" 
+   95  oc get groups | grep "\-grp" 
+   96  for x in {6..10}; do oc adm groups add-user devops-grp user$x; done
+   97  for x in {6..10}; do oc adm groups add-users devops-grp user$x; done
+   98  for x in {11..20}; do oc adm groups add-users booking-grp user$x; done
+   99  for x in {21..30}; do oc adm groups add-users payment-grp user$x; done
+  100  oc get groups.user.openshift.io 
+  101  for x in {1..30}; do oc login -u user$x -p redhat https://api.ocp4.example.com:6443 ; done
+  102  for x in {1..30}; do oc login -u user$x -p redhat https://api.lab.example.com:6443 ; done
+  103  oc login -u admin -p redhatocp https://api.lab.example.com:6443 
+  104  oc get users |grep -i sre
+  105  oc get users |grep -i devops
+  106  oc get users |grep -i booking
+  107  oc get users |grep -i payment 
+  108  oc get users |grep -i pay
+  109  oc get users |grep -i pe
+  110  oc get users
+  111  oc get users |grep -i py
+  112  oc adm policy add-cluster-role-to-group cluster-admin sre-grp --dry-run=client -o yaml > sre-cluster-admin.yaml
+  113  vim sre-cluster-admin.yaml 
+  114  oc apply -f sre-cluster-admin.yaml 
+  115  vim sre-cluster-admin.yaml 
+  116  oc login -u user1 -p redhat
+  117  oc get nodes
+  118  oc login -u user25 -p redhat
+  119  oc whoami 
+  120  oc new-project demo01 
+  121  oc project -q 
+  122  oc get pods
+  123  oc login -u user1 -p redhat
+  124  oc whoami 
+  125  oc get clusterroles | grep self-pro
+  126  oc get clusterrolebindings | grep self-pro
+  127  oc describe clusterrolebindings self-provisioners
+  128  oc adm policy remove-cluster-role-from-group self-provisioner system:authenticated:oauth --dry-run=client -o yaml > self-provisioners-remove-role.yaml 
+  129  vim self-provisioners-remove-role.yaml 
+  130  oc describe clusterrolebindings self-provisioners
+  131  oc apply -f self-provisioners-remove-role.yaml
+  132  oc describe clusterrolebindings self-provisioners
+  133  oc adm policy remove-cluster-role-from-group self-provisioner system:authenticated:oauth 
+  134  oc describe clusterrolebindings self-provisioners
+  135  oc adm policy add-cluster-role-to-group self-provisioner devops-grp 
+  136  oc describe clusterrolebindings self-provisioners
+  137  oc adm policy add-cluster-role-to-group self-provisioner devops-grp  --dry-run=client -o yaml > self-provisioner-devops-grp.yaml 
+  138  vim self-provisioner-devops-grp.yaml 
+  139  oc get clusterroles | grep self-provisioner
+  140  oc get clusterrolebindings | grep self-provisioner
+  141  oc describe clusterrolebindings self-provisioner
+  142  oc get groups
+  143  oc login -u user15 -p redhat
+  144  oc new-project demo02
+  145  oc login -u user1 -p redhat
+  146  oc create namespace ns-booking-app --dry-run=client -o yaml > ns-booking-app.yaml 
+  147  vim ns-booking-app.yaml 
+  148  cp -rpv ns-booking-app.yaml ns-payment-app.yaml 
+  149  vim ns-payment-app.yaml 
+  150  ll
+  151  ls -lrth 
+  152  vim ns-booking-app.yaml 
+  153  vim ns-payment-app.yaml 
+  154  oc projects | grep ns-
+  155  oc apply -f ns-booking-app.yaml -f ns-payment-app.yaml 
+  156  oc projects | grep ns-
+  157  oc adm policy add-role-to-user admin user11 -n ns-booking-app
+  158  oc adm policy add-role-to-user admin user21 -n ns-payment-app
+  159  oc login -u user11 -p redhat
+  160  oc whoami 
+  161  oc project -q
+  162  oc policy add-role-to-user admin user12 
+  163  oc policy add-role-to-user admin user13 
+  164  oc adm policy add-role-to-user edit user14 
+  165  oc whoami 
+  166  oc policy add-role-to-user edit user15 
+  167  oc policy add-role-to-user edit user16
+  168  oc policy add-role-to-user edit user17
+  169  oc policy add-role-to-user edit user18
+  170  oc policy add-role-to-user view user19 -n ns-booking-app 
+  171  oc policy add-role-to-user view user20 -n ns-booking-app --dry-run=client -o yaml > ns-booking-app.yaml 
+  172  vim ns-booking-app.yaml 
+  173  oc get rolebindings
+  174  oc project -q 
+  175  oc get role 
+  176  oc get roles
+  177  oc get clusterroles | grep view 
+  178  oc get clusterroles view 
+  179  oc get clusterroles view -o yaml 
+  180  oc login -u user20 -p redhat
+  181  oc project -q 
+  182  oc login -u user20 -p redhat
+  183  oc login -u user19 -p redhat
+  184  oc project -q 
+  185  oc new-app --name myapp --image registry.lab.example.com:8443/redhattraining/hello-world-nginx:v1.0
+  186  oc login -u user18 -p redhat
+  187  oc whoami 
+  188  oc project -q 
+  189  oc new-app --name myapp --image registry.lab.example.com:8443/redhattraining/hello-world-nginx:v1.0
+  190  oc get pods\
+  191  oc get pods
+  192  oc get deployment myapp 
+  193  oc get deployment myapp -o yaml 
+  194  history 
+  195  cd ..
+  196  ll
+  197  cd ..
+  198  cd -
+  199  history > history.txt 
